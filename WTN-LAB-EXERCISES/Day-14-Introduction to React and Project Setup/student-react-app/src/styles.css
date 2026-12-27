@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #102a43;
+  background: #f1f5f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at 15% 15%, #d9eee8 0, transparent 34%), #f1f5f4;
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100vh;
+  padding: 28px;
+  place-items: center;
+}
+
+.welcome-card {
+  position: relative;
+  width: min(100%, 540px);
+  overflow: hidden;
+  padding: 56px 58px 36px;
+  border: 1px solid #dce7e2;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(16 42 67 / 10%);
+}
+
+.card-accent { position: absolute; inset: 0 0 auto; height: 7px; background: linear-gradient(90deg, #087e70, #58c6a8); }
+.eyebrow { margin: 0 0 18px; color: #087e70; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { margin: 0; font-family: Manrope, sans-serif; font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1.12; }
+.intro { margin: 16px 0 34px; color: #627d98; font-size: 1rem; line-height: 1.65; }
+.student-details { display: grid; gap: 14px; margin: 0; }
+.student-details div { padding: 15px 17px; border: 1px solid #e2ebe7; border-radius: 12px; background: #f8fbf9; }
+.student-details dt { margin-bottom: 5px; color: #627d98; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.student-details dd { margin: 0; color: #243b53; font-weight: 600; }
+.footer-note { margin: 30px 0 0; color: #829ab1; font-size: 0.8rem; text-align: center; }
+
+@media (max-width: 480px) { .welcome-card { padding: 44px 26px 30px; } }

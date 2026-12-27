@@ -1,0 +1,10 @@
+{
+  "name": "student-json-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A basic Node.js HTTP server for student JSON exercises.",
+  "scripts": {
+    "start": "node server.js",
+    "concepts": "node concepts.js"
+  }
+}

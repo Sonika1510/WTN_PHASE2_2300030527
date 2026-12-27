@@ -1,0 +1,6 @@
+[
+  { "id": "ST-2418", "name": "Aarav Mehta", "department": "Computer Science", "year": "Year 2", "email": "aarav.mehta@campus.edu" },
+  { "id": "ST-2421", "name": "Maya Iyer", "department": "Information Technology", "year": "Year 3", "email": "maya.iyer@campus.edu" },
+  { "id": "ST-2434", "name": "Rohan Das", "department": "Data Science", "year": "Year 1", "email": "rohan.das@campus.edu" },
+  { "id": "ST-2440", "name": "Anika Shah", "department": "Software Engineering", "year": "Year 4", "email": "anika.shah@campus.edu" }
+]

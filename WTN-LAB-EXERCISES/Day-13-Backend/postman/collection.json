@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Student Management Microservices",
+    "description": "Requests use the Spring Cloud Gateway. Set studentId, courseId, and markId from response bodies.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "studentId", "value": "1" },
+    { "key": "courseId", "value": "1" },
+    { "key": "markId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Register student",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('studentId', pm.response.json().id);"], "type": "text/javascript" } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"firstName\":\"Ada\",\"lastName\":\"Lovelace\",\"email\":\"ada@example.com\"}" },
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+        { "name": "Get student", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" } },
+        {
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"firstName\":\"Ada\",\"lastName\":\"Lovelace\",\"email\":\"ada@example.com\"}" },
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        { "name": "Delete student", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}" } }
+      ]
+    },
+    {
+      "name": "Courses and enrollment",
+      "item": [
+        {
+          "name": "Create course",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('courseId', pm.response.json().id);"], "type": "text/javascript" } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"code\":\"CS101\",\"name\":\"Computer Science\",\"credits\":3}" },
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        { "name": "List courses", "request": { "method": "GET", "url": "{{baseUrl}}/api/courses" } },
+        {
+          "name": "Enroll student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"studentId\": {{studentId}}}" },
+            "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments"
+          }
+        },
+        { "name": "Check enrollment", "request": { "method": "GET", "url": "{{baseUrl}}/api/courses/{{courseId}}/students/{{studentId}}/enrollment" } }
+      ]
+    },
+    {
+      "name": "Marks",
+      "item": [
+        {
+          "name": "Add mark",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('markId', pm.response.json().id);"], "type": "text/javascript" } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"studentId\": {{studentId}}, \"courseId\": {{courseId}}, \"assessment\":\"Final\", \"score\":95}" },
+            "url": "{{baseUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "Update mark",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"studentId\": {{studentId}}, \"courseId\": {{courseId}}, \"assessment\":\"Final\", \"score\":98}" },
+            "url": "{{baseUrl}}/api/marks/{{markId}}"
+          }
+        },
+        { "name": "List marks for student/course", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks?studentId={{studentId}}&courseId={{courseId}}" } },
+        { "name": "Result summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/summary?studentId={{studentId}}&courseId={{courseId}}" } }
+      ]
+    }
+  ]
+}

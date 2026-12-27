@@ -1,0 +1,105 @@
+{
+  "info": {
+    "_postman_id": "d7a09c36-aad4-4652-a1dc-08d808d8c001",
+    "name": "Day 08 - Independent Microservices",
+    "description": "Run each service folder independently. Create captures an ID used by the remaining CRUD requests in that folder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "studentBaseUrl", "value": "http://localhost:8081/api/students" },
+    { "key": "courseBaseUrl", "value": "http://localhost:8082/api/courses" },
+    { "key": "marksBaseUrl", "value": "http://localhost:8083/api/marks" }
+  ],
+  "item": [
+    {
+      "name": "Student Service (8081)",
+      "item": [
+        {
+          "name": "Create student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created (201)', function () { pm.response.to.have.status(201); });", "const student = pm.response.json();", "pm.expect(student.id).to.exist;", "pm.collectionVariables.set('studentId', student.id);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"department\": \"Computer Science\"\n}" }, "url": "{{studentBaseUrl}}" }
+        },
+        {
+          "name": "List students",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200) and returns an array', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }],
+          "request": { "method": "GET", "url": "{{studentBaseUrl}}" }
+        },
+        {
+          "name": "Get created student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200)', function () { pm.response.to.have.status(200); });", "pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('studentId')));"] } }],
+          "request": { "method": "GET", "url": "{{studentBaseUrl}}/{{studentId}}" }
+        },
+        {
+          "name": "Update student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200) and updated name', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().name).to.eql('Ada Byron'); });"] } }],
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ada Byron\",\n  \"email\": \"ada@example.com\",\n  \"department\": \"Mathematics\"\n}" }, "url": "{{studentBaseUrl}}/{{studentId}}" }
+        },
+        {
+          "name": "Delete student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('No content (204)', function () { pm.response.to.have.status(204); });"] } }],
+          "request": { "method": "DELETE", "url": "{{studentBaseUrl}}/{{studentId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Course Service (8082)",
+      "item": [
+        {
+          "name": "Create course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created (201)', function () { pm.response.to.have.status(201); });", "const course = pm.response.json();", "pm.expect(course.id).to.exist;", "pm.collectionVariables.set('courseId', course.id);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"code\": \"CS101\",\n  \"title\": \"Introduction to Computing\",\n  \"description\": \"Foundations of computing\",\n  \"credits\": 3\n}" }, "url": "{{courseBaseUrl}}" }
+        },
+        {
+          "name": "List courses",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200) and returns an array', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }],
+          "request": { "method": "GET", "url": "{{courseBaseUrl}}" }
+        },
+        {
+          "name": "Get created course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200)', function () { pm.response.to.have.status(200); });", "pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('courseId')));"] } }],
+          "request": { "method": "GET", "url": "{{courseBaseUrl}}/{{courseId}}" }
+        },
+        {
+          "name": "Update course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200) and updated title', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().title).to.eql('Computing Fundamentals'); });"] } }],
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"code\": \"CS101\",\n  \"title\": \"Computing Fundamentals\",\n  \"description\": \"Foundations of computing\",\n  \"credits\": 4\n}" }, "url": "{{courseBaseUrl}}/{{courseId}}" }
+        },
+        {
+          "name": "Delete course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('No content (204)', function () { pm.response.to.have.status(204); });"] } }],
+          "request": { "method": "DELETE", "url": "{{courseBaseUrl}}/{{courseId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Marks Service (8083)",
+      "item": [
+        {
+          "name": "Create mark",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created (201)', function () { pm.response.to.have.status(201); });", "const mark = pm.response.json();", "pm.expect(mark.id).to.exist;", "pm.collectionVariables.set('markId', mark.id);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"assessment\": \"Final\",\n  \"score\": 92.5\n}" }, "url": "{{marksBaseUrl}}" }
+        },
+        {
+          "name": "List marks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200) and returns an array', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }],
+          "request": { "method": "GET", "url": "{{marksBaseUrl}}" }
+        },
+        {
+          "name": "Get created mark",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200)', function () { pm.response.to.have.status(200); });", "pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('markId')));"] } }],
+          "request": { "method": "GET", "url": "{{marksBaseUrl}}/{{markId}}" }
+        },
+        {
+          "name": "Update mark",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK (200) and updated score', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().score).to.eql(95); });"] } }],
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"assessment\": \"Final\",\n  \"score\": 95\n}" }, "url": "{{marksBaseUrl}}/{{markId}}" }
+        },
+        {
+          "name": "Delete mark",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('No content (204)', function () { pm.response.to.have.status(204); });"] } }],
+          "request": { "method": "DELETE", "url": "{{marksBaseUrl}}/{{markId}}" }
+        }
+      ]
+    }
+  ]
+}

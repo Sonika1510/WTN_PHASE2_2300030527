@@ -1,0 +1,13 @@
+import React from 'react';
+
+const concepts = [
+  { number: '01', name: 'Node modules', detail: 'Reusable code units. node:http, node:fs, and node:buffer are built-in modules; npm packages add third-party modules.' },
+  { number: '02', name: 'npm', detail: 'The Node package manager installs dependencies and runs scripts declared in package.json.' },
+  { number: '03', name: 'Buffers', detail: 'A Buffer holds raw bytes. The API serializes JSON into a UTF-8 Buffer before sending the HTTP response.' },
+  { number: '04', name: 'Streams', detail: 'Streams move data in chunks. The export endpoint streams the students.json file into the response.' },
+  { number: '05', name: 'File system', detail: 'The node:fs module reads the JSON data file for the list and individual student API routes.' },
+];
+
+export default function NodePage() {
+  return <main className="page-content inner-page node-page"><div className="page-intro"><p className="eyebrow"><span /> SERVER SIDE BASICS</p><h1>A small server.<br/><em>A real response.</em></h1><p>See how Node’s built-in modules turn a local JSON file into a working student API.</p></div><section className="api-panel"><div className="api-panel-heading"><span className="node-icon">JS</span><div><span className="section-kicker">HTTP MODULE · PORT 3001</span><h2>Student information API</h2></div><span className="api-status"><i/> LOCAL SERVER</span></div><p>Start the server, then open an endpoint to see student information returned as JSON.</p><div className="endpoint-list"><a href="http://localhost:3001/api/students" target="_blank" rel="noreferrer"><span className="http-method">GET</span><code>/api/students</code><span>All students ↗</span></a><a href="http://localhost:3001/api/students/ST-2418" target="_blank" rel="noreferrer"><span className="http-method">GET</span><code>/api/students/ST-2418</code><span>One student ↗</span></a><a href="http://localhost:3001/api/students/export" target="_blank" rel="noreferrer"><span className="http-method">GET</span><code>/api/students/export</code><span>Stream JSON ↗</span></a></div><div className="api-note"><span>!</span><p>Run <code>npm start</code> in the <strong>node-server</strong> folder before opening the endpoints.</p></div></section><section className="concepts-section"><div className="section-heading"><div><span className="section-kicker">UNDER THE HOOD</span><h2>Five Node.js building blocks.</h2></div><p>Small concepts, working together in the example server.</p></div><div className="concept-list">{concepts.map((concept) => <article className="concept-row" key={concept.number}><span className="concept-number">{concept.number}</span><h3>{concept.name}</h3><p>{concept.detail}</p></article>)}</div></section></main>;
+}

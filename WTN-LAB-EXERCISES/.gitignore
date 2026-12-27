@@ -1,0 +1,13 @@
+/.metadata/
+
+# Local environment and Spring configuration (allow sanitized templates only)
+**/.env
+**/.env.*
+!**/.env.example
+**/application.properties
+**/application.yml
+**/application.yaml
+!**/application.properties.example
+!**/application.yml.example
+!**/application.yaml.example
+**/target/

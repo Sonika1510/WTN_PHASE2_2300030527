@@ -1,0 +1,17 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav #drawer class="side-nav" mode="over">
+    <div class="nav-heading">Workspace</div>
+    <a routerLink="/home" routerLinkActive="active" (click)="drawer.close()"><mat-icon>space_dashboard</mat-icon> Overview</a>
+    <a routerLink="/students" routerLinkActive="active" (click)="drawer.close()"><mat-icon>groups</mat-icon> Students</a>
+    <a routerLink="/add-student" routerLinkActive="active" (click)="drawer.close()"><mat-icon>person_add</mat-icon> Register student</a>
+    <a routerLink="/community" routerLinkActive="active" (click)="drawer.close()"><mat-icon>view_agenda</mat-icon> Component communication</a>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-header (menuRequested)="drawer.toggle()" />
+    <main class="page-wrap">
+      <router-outlet />
+      <app-footer />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

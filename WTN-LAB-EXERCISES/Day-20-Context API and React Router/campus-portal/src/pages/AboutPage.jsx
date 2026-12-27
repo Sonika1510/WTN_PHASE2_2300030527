@@ -1,0 +1,5 @@
+import React from 'react';
+
+export default function AboutPage() {
+  return <main className="page-content inner-page about-page"><div className="page-intro"><p className="eyebrow"><span /> A LITTLE ABOUT US</p><h1>Built around<br /><em>belonging.</em></h1><p>Campus is more than a place to attend class. It is a community to learn from, contribute to, and grow with.</p></div><section className="about-panel"><div className="about-mark">C<span>·</span></div><div><span className="section-kicker">OUR POINT OF VIEW</span><h2>Learning works better when we do it together.</h2><p>The Campus Portal brings student connections and course discovery into one simple space. It is a small starting point for the conversations, collaborations, and ideas that make a campus community thrive.</p><div className="about-values"><div><strong>01</strong><span>Stay curious</span></div><div><strong>02</strong><span>Share what you know</span></div><div><strong>03</strong><span>Make room for others</span></div></div></div></section></main>;
+}

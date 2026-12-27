@@ -1,0 +1,7 @@
+.shell { min-height: 100vh; background: #f5f8f7; }
+.page-wrap { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 0; }
+.side-nav { width: 270px; padding: 1rem; background: #fbfdfc; }
+.side-nav .nav-heading { margin: .5rem .75rem 1rem; color: #7b8b87; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.side-nav a { display: flex; align-items: center; gap: .8rem; padding: .85rem .8rem; color: #536762; border-radius: 10px; text-decoration: none; font-size: .9rem; }
+.side-nav a:hover, .side-nav a.active { color: #12675f; background: #e7f4f1; }
+.side-nav mat-icon { font-size: 20px; }

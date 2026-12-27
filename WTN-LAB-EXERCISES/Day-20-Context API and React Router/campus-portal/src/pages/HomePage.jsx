@@ -1,0 +1,12 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { courses, students } from '../data/campus.js';
+
+export default function HomePage() {
+  return (
+    <main className="page-content">
+      <section className="home-hero"><div className="hero-copy"><p className="eyebrow"><span /> YOUR CAMPUS, CONNECTED <span className="eyebrow-divider">/</span> DAY 20</p><h1>A place to find<br /><em>your next step.</em></h1><p className="hero-description">Meet the people, discover the classes, and explore the opportunities that make campus feel like yours.</p><div className="hero-actions"><Link className="primary-link" to="/students">Explore students <span aria-hidden="true">↗</span></Link><Link className="secondary-link" to="/courses">Browse courses</Link></div></div><div className="hero-visual" aria-label="Campus portal overview"><div className="visual-circle circle-large"/><div className="visual-circle circle-small"/><div className="visual-sticker">CAMPUS<br /><span>COMMUNITY</span></div><div className="visual-stat"><strong>{students.length}</strong><span>students<br />in focus</span></div><div className="visual-caption">FIND YOUR PEOPLE<br />FIND YOUR PATH</div></div></section>
+      <section className="home-lower"><div className="section-heading"><div><span className="section-kicker">A CAMPUS SNAPSHOT</span><h2>Small steps, big ideas.</h2></div><p>Everything you need to get oriented and keep moving.</p></div><div className="feature-grid"><Link className="feature-card" to="/students"><span className="feature-icon icon-students" aria-hidden="true">◉</span><span className="feature-count">0{students.length} STUDENTS</span><h3>Meet your community</h3><p>Find students across departments and years.</p><span className="feature-arrow">Explore students ↗</span></Link><Link className="feature-card" to="/courses"><span className="feature-icon icon-courses" aria-hidden="true">▤</span><span className="feature-count">0{courses.length} COURSES</span><h3>Find a new interest</h3><p>Browse classes built for curious minds.</p><span className="feature-arrow">Browse courses ↗</span></Link><Link className="feature-card feature-auth" to="/students/dashboard"><span className="feature-icon icon-dashboard" aria-hidden="true">⌂</span><span className="feature-count">YOUR SPACE</span><h3>Step into your dashboard</h3><p>A personal student view, available after sign in.</p><span className="feature-arrow">Open dashboard ↗</span></Link></div></section>
+    </main>
+  );
+}

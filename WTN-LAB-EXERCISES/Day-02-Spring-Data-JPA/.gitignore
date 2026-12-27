@@ -1,0 +1,16 @@
+# Maven build output
+/target/
+
+# Eclipse project metadata
+/.metadata/
+/.settings/
+.project
+
+# Java build artifacts
+*.class
+
+# Local environment files
+.env
+.env.*
+!.env.example
+/src/main/resources/application.properties

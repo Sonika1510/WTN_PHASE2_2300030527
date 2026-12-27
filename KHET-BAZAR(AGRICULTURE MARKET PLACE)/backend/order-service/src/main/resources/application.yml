@@ -1,0 +1,40 @@
+﻿server:
+  port: 8085
+  address: 127.0.0.1
+spring:
+  application:
+    name: order-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: ${JWT_SECRET}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:13306/order_service?createDatabaseIfNotExist=true}
+    username: ${DB_USER:marketplace}
+    password: ${DB_PASSWORD:marketplace}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+orders:
+  outbox-check-ms: 1000
+services:
+  product:
+    url: ${PRODUCT_URL:http://localhost:8083}
+
+
+
+
+

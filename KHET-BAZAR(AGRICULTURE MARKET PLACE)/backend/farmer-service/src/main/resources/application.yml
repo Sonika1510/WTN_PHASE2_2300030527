@@ -1,0 +1,28 @@
+﻿server:
+  port: 8082
+  address: 127.0.0.1
+spring:
+  application:
+    name: farmer-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: ${JWT_SECRET}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:13306/farmer_service?createDatabaseIfNotExist=true}
+    username: ${DB_USER:marketplace}
+    password: ${DB_PASSWORD:marketplace}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+
+
+
+
+

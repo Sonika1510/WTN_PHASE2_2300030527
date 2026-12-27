@@ -1,0 +1,51 @@
+﻿server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: ${JWT_SECRET}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth
+              uri: ${AUTH_URL:http://localhost:8081}
+              predicates: [ Path=/api/auth/** ]
+              filters: [ StripPrefix=1 ]
+            - id: farmer
+              uri: ${FARMER_URL:http://localhost:8082}
+              predicates: [ Path=/api/farmers/** ]
+              filters: [ StripPrefix=1 ]
+            - id: product
+              uri: ${PRODUCT_URL:http://localhost:8083}
+              predicates: [ Path=/api/products/** ]
+              filters: [ StripPrefix=1 ]
+            - id: inventory
+              uri: ${INVENTORY_URL:http://localhost:8084}
+              predicates: [ Path=/api/inventory/** ]
+              filters: [ StripPrefix=1 ]
+            - id: order
+              uri: ${ORDER_URL:http://localhost:8085}
+              predicates: [ Path=/api/orders/** ]
+              filters: [ StripPrefix=1 ]
+            - id: cart
+              uri: ${ORDER_URL:http://localhost:8085}
+              predicates: [ Path=/api/cart/** ]
+              filters: [ StripPrefix=1 ]
+            - id: payment
+              uri: ${PAYMENT_URL:http://localhost:8086}
+              predicates: [ Path=/api/payments/** ]
+              filters: [ StripPrefix=1 ]
+            - id: notification
+              uri: ${NOTIFICATION_URL:http://localhost:8087}
+              predicates: [ Path=/api/notifications/** ]
+              filters: [ StripPrefix=1 ]
+
+
+
+

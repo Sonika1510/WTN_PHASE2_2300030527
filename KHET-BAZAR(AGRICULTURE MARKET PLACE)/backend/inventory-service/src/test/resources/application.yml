@@ -1,0 +1,22 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: test-only-jwt-secret-32-bytes-minimum
+  datasource:
+    url: jdbc:h2:mem:inventory-test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+  kafka:
+    listener:
+      auto-startup: false
+inventory:
+  outbox:
+    enabled: false

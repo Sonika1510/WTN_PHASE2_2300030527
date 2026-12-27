@@ -1,0 +1,6 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: test-only-jwt-secret-32-bytes-minimum

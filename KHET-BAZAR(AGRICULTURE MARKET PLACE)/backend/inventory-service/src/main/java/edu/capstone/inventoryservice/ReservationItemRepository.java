@@ -1,0 +1,9 @@
+package edu.capstone.inventoryservice;
+
+import java.util.List;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ReservationItemRepository extends JpaRepository<ReservationItem, UUID> {
+    List<ReservationItem> findByOrderIdOrderByProductId(UUID orderId);
+}

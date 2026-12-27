@@ -1,0 +1,15 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: test-only-jwt-secret-32-bytes-minimum
+  datasource:
+    url: jdbc:h2:mem:notification-test
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false

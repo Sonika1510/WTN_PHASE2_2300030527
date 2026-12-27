@@ -1,0 +1,36 @@
+﻿server:
+  port: 8086
+  address: 127.0.0.1
+spring:
+  application:
+    name: payment-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: ${JWT_SECRET}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:13306/payment_service?createDatabaseIfNotExist=true}
+    username: ${DB_USER:marketplace}
+    password: ${DB_PASSWORD:marketplace}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+payments:
+  outbox-check-ms: 1000
+services:
+  order:
+    url: ${ORDER_URL:http://localhost:8085}
+
+
+
+
+

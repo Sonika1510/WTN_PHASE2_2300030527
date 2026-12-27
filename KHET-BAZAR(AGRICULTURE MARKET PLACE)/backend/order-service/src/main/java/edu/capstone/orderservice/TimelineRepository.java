@@ -1,0 +1,9 @@
+package edu.capstone.orderservice;
+
+import java.util.List;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TimelineRepository extends JpaRepository<OrderTimelineEntry, UUID> {
+   List<OrderTimelineEntry> findByOrderIdOrderByOccurredAt(UUID var1);
+}

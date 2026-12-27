@@ -534,8 +534,7 @@ npm run build
 | Kafka | Single local KRaft broker | Replicated production cluster |
 | Deployment | Local defaults unless environment variables are supplied | Deployment automation |
 
-> [!WARNING]
-> Configure your own secrets and infrastructure before deploying.
+
 
 ---
 

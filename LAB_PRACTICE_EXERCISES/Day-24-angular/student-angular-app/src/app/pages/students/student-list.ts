@@ -1,5 +1,5 @@
 import { CommonModule, CurrencyPipe, DatePipe, DecimalPipe, LowerCasePipe, UpperCasePipe } from '@angular/common';
-import { AfterViewInit, Component, OnInit, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -112,6 +112,7 @@ type LoadState = 'loading' | 'ready' | 'error';
 export class StudentComponent implements OnInit, AfterViewInit {
   private readonly studentService = inject(StudentService);
   private readonly dialog = inject(MatDialog);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   readonly today = new Date();
   readonly referenceFee = 18750;
   readonly displayedColumns = ['student', 'email', 'department', 'actions'];
@@ -161,10 +162,12 @@ export class StudentComponent implements OnInit, AfterViewInit {
         this.departments = ['All', ...new Set(students.map((student) => this.departmentOf(student)))];
         this.applyFilter();
         this.loadState = 'ready';
+        this.changeDetector.markForCheck();
       },
       error: () => {
         this.loadState = 'error';
         this.errorMessage = 'Could not load records. Check that the student-service is running on port 8081.';
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -189,7 +192,10 @@ export class StudentComponent implements OnInit, AfterViewInit {
         if (!confirmed) return;
         this.studentService.deleteStudent(student.id).subscribe({
           next: () => this.loadStudents(),
-          error: () => this.errorMessage = 'Delete failed. Check the API and try again.',
+          error: () => {
+            this.errorMessage = 'Delete failed. Check the API and try again.';
+            this.changeDetector.markForCheck();
+          },
         });
       });
   }

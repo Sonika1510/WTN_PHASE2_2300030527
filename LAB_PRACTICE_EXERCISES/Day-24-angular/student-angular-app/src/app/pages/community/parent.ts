@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,6 +28,7 @@ import { StudentService } from '../../services/student.service';
 })
 export class ParentComponent implements OnInit {
   private readonly studentService = inject(StudentService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   students: Student[] = [];
   selectedStudent: Student | null = null;
   loading = true;
@@ -35,8 +36,16 @@ export class ParentComponent implements OnInit {
 
   ngOnInit(): void {
     this.studentService.getStudents().subscribe({
-      next: (students) => { this.students = students; this.loading = false; },
-      error: () => { this.errorMessage = 'Could not load the student cards from the API.'; this.loading = false; },
+      next: (students) => {
+        this.students = students;
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.errorMessage = 'Could not load the student cards from the API.';
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      },
     });
   }
 

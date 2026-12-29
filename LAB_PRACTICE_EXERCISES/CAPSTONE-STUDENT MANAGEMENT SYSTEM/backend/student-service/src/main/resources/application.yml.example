@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:13306/student_db}
+    username: ${DB_USERNAME:replace-with-local-database-user}
+    password: ${DB_PASSWORD:replace-with-local-only-password}

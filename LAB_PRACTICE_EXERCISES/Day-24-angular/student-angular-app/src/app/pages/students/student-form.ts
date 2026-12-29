@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule, NgForm, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -62,6 +62,7 @@ export class StudentFormComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly studentService = inject(StudentService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly reactiveForm = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/^[A-Za-z][A-Za-z '\\-]*$/)]],
@@ -81,8 +82,14 @@ export class StudentFormComponent implements OnInit {
     if (!Number.isInteger(id) || id <= 0) return;
     this.editingId = id;
     this.studentService.getStudentById(id).subscribe({
-      next: (student) => this.fillForms(student),
-      error: () => this.errorMessage = 'Could not load this student for editing.',
+      next: (student) => {
+        this.fillForms(student);
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.errorMessage = 'Could not load this student for editing.';
+        this.changeDetector.markForCheck();
+      },
     });
   }
 
@@ -124,11 +131,13 @@ export class StudentFormComponent implements OnInit {
       next: () => {
         this.saving = false;
         this.message = this.editingId ? 'Student details updated.' : 'Student registered.';
+        this.changeDetector.markForCheck();
         void this.router.navigate(['/students']);
       },
       error: (error: { error?: { message?: string; error?: string } }) => {
         this.saving = false;
         this.errorMessage = error.error?.message || error.error?.error || 'Could not save the student. Check the backend and try again.';
+        this.changeDetector.markForCheck();
       },
     });
   }

@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -68,6 +68,7 @@ import { StudentService } from '../../services/student.service';
 })
 export class HomeComponent implements OnInit {
   private readonly studentService = inject(StudentService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   readonly today = new Date();
   readonly sampleFee = 18750;
   readonly angularMajor = 21;
@@ -82,10 +83,12 @@ export class HomeComponent implements OnInit {
         this.students = students;
         this.selectedStudent = students[0] ?? null;
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
       error: () => {
         this.loading = false;
         this.errorMessage = 'The student API is unavailable. Start the Spring Boot student-service to load records.';
+        this.changeDetector.markForCheck();
       },
     });
   }

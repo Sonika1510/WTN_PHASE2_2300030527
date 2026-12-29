@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -37,6 +37,7 @@ import { StudentService } from '../../services/student.service';
 export class StudentProfileComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly studentService = inject(StudentService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   student: Student | null = null;
   loading = true;
   errorMessage = '';
@@ -49,8 +50,16 @@ export class StudentProfileComponent implements OnInit {
       return;
     }
     this.studentService.getStudentById(id).subscribe({
-      next: (student) => { this.student = student; this.loading = false; },
-      error: () => { this.errorMessage = 'The student could not be found or the API is unavailable.'; this.loading = false; },
+      next: (student) => {
+        this.student = student;
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.errorMessage = 'The student could not be found or the API is unavailable.';
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      },
     });
   }
 }

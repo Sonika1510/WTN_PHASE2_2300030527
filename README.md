@@ -7,7 +7,15 @@ Produce listings and stock, buyer orders, simulated payments, order tracking, an
 
 [Features](#-features) • [Screenshots](#-screenshots) • [Quick Start](#-quick-start) • [Architecture](#-architecture) • [API](#-api-reference) • [Testing](#-testing) • [Roadmap](#-limitations-and-roadmap)
 
-![KhetBazar Home Page](Screenshots/KhetBazar-HomePage.png)
+<img width="1756" height="891" alt="Screenshot 2026-12-25 201014" src="https://github.com/user-attachments/assets/aa0afb35-1228-4b06-bd69-99ed80503969" />
+<img width="1758" height="890" alt="Screenshot 2026-12-26 214858" src="https://github.com/user-attachments/assets/3c1dd955-467e-42e8-8946-302f60e106e7" />
+
+<img width="1752" height="888" alt="Screenshot 2026-12-26 215011" src="https://github.com/user-attachments/assets/41190e39-f5c3-4227-a713-7b6fe2cf23f4" />
+<img width="1752" height="882" alt="Screenshot 2026-12-26 215219" src="https://github.com/user-attachments/assets/3e1a0801-8d5e-4761-9f65-af642ed17a7d" />
+<img width="1757" height="885" alt="Screenshot 2026-12-26 215144" src="https://github.com/user-attachments/assets/1c51590a-cfb4-4b0b-9098-db5f8e69b3c3" />
+
+<img width="1752" height="887" alt="Screenshot 2026-12-26 215337" src="https://github.com/user-attachments/assets/2e072077-52b7-4546-97d0-7458b9010d78" />
+<img width="1751" height="881" alt="Screenshot 2026-12-26 215354" src="https://github.com/user-attachments/assets/c069f0ea-1d2a-40d9-af06-3f64c82df9b4" />
 
 ---
 
